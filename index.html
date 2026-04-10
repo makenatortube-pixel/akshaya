@@ -1,0 +1,193 @@
+import { Heart, MapPin, BookOpen, Cake, Instagram, Sparkles, Star } from "lucide-react";
+import heroBg from "@/assets/hero-bg.jpg";
+import avatar from "@/assets/avatar-placeholder.png";
+import nandyal from "@/assets/nandyal.jpg";
+
+const Index = () => {
+return (
+<div className="min-h-screen bg-background overflow-hidden">
+    {/* Hero Section */}
+    <section className="relative min-h-screen flex items-center justify-center">
+        <div className="absolute inset-0">
+            <img src={heroBg} alt="" className="w-full h-full object-cover opacity-40" width={1920} height={1080} />
+            <div className="absolute inset-0 bg-gradient-hero opacity-70" />
+        </div>
+
+        {/* Floating sparkles */}
+        <div className="absolute top-20 left-10 text-gold animate-sparkle">
+            <Sparkles size={24} />
+        </div>
+        <div className="absolute top-40 right-20 text-rose animate-sparkle" style={{ animationDelay: '0.5s' }}>
+            <Sparkles size={20} />
+        </div>
+        <div className="absolute bottom-40 left-1/4 text-gold animate-sparkle" style={{ animationDelay: '1s' }}>
+            <Star size={16} />
+        </div>
+        <div className="absolute top-1/3 right-1/3 text-rose animate-sparkle" style={{ animationDelay: '1.5s' }}>
+            <Star size={14} />
+        </div>
+
+        <div className="relative z-10 text-center px-4">
+            <div className="animate-fade-up">
+                <div
+                    className="w-40 h-40 mx-auto mb-8 rounded-full overflow-hidden shadow-glow border-4 border-gold-light animate-float">
+                    <img src={avatar} alt="Akshaya" className="w-full h-full object-cover" width={512} height={512} />
+                </div>
+            </div>
+
+            <p
+                className="animate-fade-up animate-fade-up-delay-1 text-sm font-body tracking-[0.3em] uppercase text-muted-foreground mb-3">
+                ✦ Makenator Creations ✦
+            </p>
+
+            <h1
+                className="animate-fade-up animate-fade-up-delay-2 text-6xl md:text-8xl font-heading font-bold text-gradient-gold mb-4">
+                Akshaya
+            </h1>
+
+            <p
+                className="animate-fade-up animate-fade-up-delay-3 text-lg md:text-xl font-body text-muted-foreground max-w-md mx-auto">
+                A beautiful soul with a heart full of dreams ✨
+            </p>
+
+            <div className="animate-fade-up animate-fade-up-delay-4 mt-8">
+                <a href="#about"
+                    className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-primary text-primary-foreground font-body font-medium hover:opacity-90 transition-all shadow-glow">
+                    <Heart size={18} /> Know More
+                </a>
+            </div>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
+            <div
+                className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-1">
+                <div className="w-1.5 h-3 bg-primary rounded-full animate-bounce" />
+            </div>
+        </div>
+    </section>
+
+    {/* About Section */}
+    <section id="about" className="py-24 px-4">
+        <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-16 animate-fade-up">
+                <p className="text-sm tracking-[0.3em] uppercase text-primary font-body mb-2">About</p>
+                <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground">
+                    Who is <span className="text-gradient-gold">Akshaya</span>?
+                </h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8">
+                {/* Location Card */}
+                <div
+                    className="bg-gradient-card rounded-2xl p-8 shadow-glow/30 hover:shadow-glow transition-shadow duration-500 animate-fade-up">
+                    <div className="relative w-full h-48 rounded-xl overflow-hidden mb-6">
+                        <img src={nandyal} alt="Nandyal, Andhra Pradesh" className="w-full h-full object-cover"
+                            loading="lazy" width={1280} height={720} />
+                        <div className="absolute inset-0 bg-foreground/20 rounded-xl" />
+                        <div
+                            className="absolute bottom-3 left-3 flex items-center gap-1 text-primary-foreground font-body text-sm font-medium">
+                            <MapPin size={16} /> Nandyal, Andhra Pradesh
+                        </div>
+                    </div>
+                    <h3 className="text-xl font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
+                        <MapPin className="text-primary" size={20} /> Hometown
+                    </h3>
+                    <p className="font-body text-muted-foreground leading-relaxed">
+                        Hailing from the beautiful city of <span className="text-foreground font-medium">Nandyal</span>,
+                        nestled in the heart of Andhra Pradesh. A place known for its warmth, culture, and the spirit of
+                        its people.
+                    </p>
+                </div>
+
+                {/* Education Card */}
+                <div
+                    className="bg-gradient-card rounded-2xl p-8 shadow-glow/30 hover:shadow-glow transition-shadow duration-500 animate-fade-up animate-fade-up-delay-1">
+                    <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center mb-6">
+                        <BookOpen className="text-accent-foreground" size={28} />
+                    </div>
+                    <h3 className="text-xl font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
+                        <BookOpen className="text-primary" size={20} /> Education
+                    </h3>
+                    <p className="font-body text-muted-foreground leading-relaxed">
+                        Currently studying at the prestigious <span className="text-foreground font-medium">Sri
+                            Chaitanya School</span>, where she shines bright with her dedication and passion for
+                        learning.
+                    </p>
+                </div>
+
+                {/* Birthday Card */}
+                <div
+                    className="bg-gradient-card rounded-2xl p-8 shadow-glow/30 hover:shadow-glow transition-shadow duration-500 animate-fade-up animate-fade-up-delay-2">
+                    <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center mb-6">
+                        <Cake className="text-accent-foreground" size={28} />
+                    </div>
+                    <h3 className="text-xl font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
+                        <Cake className="text-primary" size={20} /> Birthday
+                    </h3>
+                    <p className="font-body text-muted-foreground leading-relaxed">
+                        Born on <span className="text-foreground font-medium">September 6</span> — a Virgo with a heart
+                        of gold. Mark your calendars to celebrate this amazing person! 🎂
+                    </p>
+                </div>
+
+                {/* Personality Card */}
+                <div
+                    className="bg-gradient-card rounded-2xl p-8 shadow-glow/30 hover:shadow-glow transition-shadow duration-500 animate-fade-up animate-fade-up-delay-3">
+                    <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center mb-6">
+                        <Heart className="text-accent-foreground" size={28} />
+                    </div>
+                    <h3 className="text-xl font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
+                        <Heart className="text-primary" size={20} /> Personality
+                    </h3>
+                    <p className="font-body text-muted-foreground leading-relaxed">
+                        Kind, caring, and full of life. Akshaya lights up every room she walks into with her beautiful
+                        smile and warm energy. A true gem! 💎
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {/* Quote Section */}
+    <section className="py-20 px-4 bg-gradient-hero">
+        <div className="max-w-2xl mx-auto text-center animate-fade-up">
+            <Sparkles className="text-gold mx-auto mb-6 animate-sparkle" size={32} />
+            <blockquote className="text-2xl md:text-3xl font-heading italic text-foreground leading-relaxed">
+                "Some people make the world more special just by being in it."
+            </blockquote>
+            <p className="mt-4 font-body text-muted-foreground">— Dedicated to Akshaya ❤️</p>
+        </div>
+    </section>
+
+    {/* Connect Section */}
+    <section className="py-24 px-4">
+        <div className="max-w-md mx-auto text-center animate-fade-up">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
+                Stay <span className="text-gradient-gold">Connected</span>
+            </h2>
+            <p className="font-body text-muted-foreground mb-8">
+                Follow Akshaya on Instagram ✨
+            </p>
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-primary text-primary-foreground font-body font-medium text-lg hover:opacity-90 transition-all shadow-glow">
+                <Instagram size={24} /> @akshaya
+            </a>
+        </div>
+    </section>
+
+    {/* Footer */}
+    <footer className="py-8 px-4 border-t border-border">
+        <div className="max-w-4xl mx-auto text-center">
+            <p className="font-body text-sm text-muted-foreground">
+                Made with
+                <Heart className="inline text-primary" size={14} /> by{" "}
+                <span className="font-heading font-semibold text-gradient-gold">Makenator Creations</span>
+            </p>
+        </div>
+    </footer>
+</div>
+);
+};
+
+export default Index;
