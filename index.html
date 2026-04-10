@@ -1,193 +1,865 @@
-import { Heart, MapPin, BookOpen, Cake, Instagram, Sparkles, Star } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
-import avatar from "@/assets/avatar-placeholder.png";
-import nandyal from "@/assets/nandyal.jpg";
+<!DOCTYPE html>
+<html lang="en">
 
-const Index = () => {
-return (
-<div className="min-h-screen bg-background overflow-hidden">
-    {/* Hero Section */}
-    <section className="relative min-h-screen flex items-center justify-center">
-        <div className="absolute inset-0">
-            <img src={heroBg} alt="" className="w-full h-full object-cover opacity-40" width={1920} height={1080} />
-            <div className="absolute inset-0 bg-gradient-hero opacity-70" />
-        </div>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akshaya's World ✨</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
 
-        {/* Floating sparkles */}
-        <div className="absolute top-20 left-10 text-gold animate-sparkle">
-            <Sparkles size={24} />
-        </div>
-        <div className="absolute top-40 right-20 text-rose animate-sparkle" style={{ animationDelay: '0.5s' }}>
-            <Sparkles size={20} />
-        </div>
-        <div className="absolute bottom-40 left-1/4 text-gold animate-sparkle" style={{ animationDelay: '1s' }}>
-            <Star size={16} />
-        </div>
-        <div className="absolute top-1/3 right-1/3 text-rose animate-sparkle" style={{ animationDelay: '1.5s' }}>
-            <Star size={14} />
-        </div>
+        :root {
+            --peach: #f5d5c0;
+            --pink: #e8a4b8;
+            --gold: #c9973a;
+            --gold-light: #e8b84b;
+            --rose: #c4687a;
+            --rose-dark: #a8546a;
+            --cream: #fdf5f0;
+            --card-bg: #fef0f0;
+            --text-dark: #3d2b2b;
+            --text-mid: #6b4a4a;
+            --text-muted: #9a7878;
+            --border: #f0d8d8;
+        }
 
-        <div className="relative z-10 text-center px-4">
-            <div className="animate-fade-up">
-                <div
-                    className="w-40 h-40 mx-auto mb-8 rounded-full overflow-hidden shadow-glow border-4 border-gold-light animate-float">
-                    <img src={avatar} alt="Akshaya" className="w-full h-full object-cover" width={512} height={512} />
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-align: center;
+            padding: 3rem 2rem;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(245, 190, 180, 0.6) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 30%, rgba(232, 164, 184, 0.5) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(201, 151, 58, 0.15) 0%, transparent 55%),
+                linear-gradient(160deg, #fdeee8 0%, #f8dde8 40%, #fde8d4 70%, #fdf0e0 100%);
+            overflow: hidden;
+        }
+
+        /* mandala watermark */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Ccircle cx='300' cy='300' r='250' fill='none' stroke='%23c4687a' stroke-width='0.5' opacity='0.12'/%3E%3Ccircle cx='300' cy='300' r='200' fill='none' stroke='%23c9973a' stroke-width='0.5' opacity='0.1'/%3E%3Ccircle cx='300' cy='300' r='150' fill='none' stroke='%23c4687a' stroke-width='0.5' opacity='0.1'/%3E%3Ccircle cx='300' cy='300' r='100' fill='none' stroke='%23c9973a' stroke-width='0.5' opacity='0.1'/%3E%3Cpath d='M300 50 L310 290 L300 300 L290 290 Z' fill='%23c4687a' opacity='0.07'/%3E%3Cpath d='M300 550 L310 310 L300 300 L290 310 Z' fill='%23c4687a' opacity='0.07'/%3E%3Cpath d='M50 300 L290 310 L300 300 L290 290 Z' fill='%23c4687a' opacity='0.07'/%3E%3Cpath d='M550 300 L310 310 L300 300 L310 290 Z' fill='%23c4687a' opacity='0.07'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            opacity: 0.5;
+        }
+
+        /* floating stars */
+        .star {
+            position: absolute;
+            color: var(--gold);
+            font-size: 18px;
+            animation: twinkle 3s ease-in-out infinite;
+            opacity: 0.7
+        }
+
+        .star:nth-child(1) {
+            top: 12%;
+            left: 8%;
+            animation-delay: 0s;
+            font-size: 22px
+        }
+
+        .star:nth-child(2) {
+            top: 25%;
+            right: 9%;
+            animation-delay: 0.8s;
+            font-size: 15px;
+            color: var(--rose)
+        }
+
+        .star:nth-child(3) {
+            top: 65%;
+            left: 6%;
+            animation-delay: 1.5s;
+            font-size: 13px
+        }
+
+        .star:nth-child(4) {
+            top: 70%;
+            right: 12%;
+            animation-delay: 2s;
+            font-size: 20px;
+            color: var(--rose)
+        }
+
+        .star:nth-child(5) {
+            top: 40%;
+            left: 15%;
+            animation-delay: 1s;
+            font-size: 11px
+        }
+
+        .star:nth-child(6) {
+            top: 35%;
+            right: 18%;
+            animation-delay: 0.4s;
+            font-size: 12px
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: scale(0.85) rotate(0deg)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.15) rotate(18deg)
+            }
+        }
+
+        /* avatar */
+        .avatar-wrap {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 2.2rem;
+            animation: floatAv 4s ease-in-out infinite;
+        }
+
+        @keyframes floatAv {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .avatar-ring {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f5d5c0, #e8a4b8, #f0cc7a, #e8a4b8, #f5d5c0);
+            padding: 3px;
+            box-shadow: 0 8px 35px rgba(196, 104, 122, 0.25);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #f9ede8, #f0d8e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+
+        /* Feminine silhouette SVG */
+        .avatar-inner svg {
+            width: 100%;
+            height: 100%
+        }
+
+        .brand {
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.9rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+        }
+
+        .brand span {
+            color: var(--gold)
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 10vw, 7rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 60%, var(--rose) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            color: var(--text-mid);
+            font-size: 1rem;
+            font-weight: 300;
+            max-width: 380px;
+            margin: 0 auto 0.5rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+        }
+
+        .sparkle-mid {
+            color: var(--gold);
+            font-size: 20px;
+            margin-bottom: 2.2rem;
+            animation: twinkle 2s ease-in-out infinite;
+            display: block;
+            position: relative;
+            z-index: 1
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+            color: white;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(196, 104, 122, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 35px rgba(196, 104, 122, 0.5)
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 26px;
+            height: 46px;
+            border: 2px solid rgba(196, 104, 122, 0.3);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            padding-top: 7px;
+            z-index: 1;
+        }
+
+        .scroll-dot-inner {
+            width: 4px;
+            height: 10px;
+            background: var(--rose);
+            border-radius: 4px;
+            animation: scrollBounce 1.8s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 1
+            }
+
+            70% {
+                transform: translateY(14px);
+                opacity: 0.2
+            }
+        }
+
+        /* ─── ABOUT ─── */
+        #about {
+            padding: 6rem 1.5rem;
+            background: linear-gradient(180deg, #fdf5f0 0%, #fef8f5 100%)
+        }
+
+        .about-inner {
+            max-width: 900px;
+            margin: 0 auto
+        }
+
+        .sec-label {
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 0.6rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .sec-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .sec-title em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--rose), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media(max-width:600px) {
+            .cards-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            opacity: 0;
+            transform: translateY(28px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 16px 45px rgba(196, 104, 122, 0.15);
+            border-color: rgba(196, 104, 122, 0.3);
+        }
+
+        .info-card.wide {
+            grid-column: 1/-1
+        }
+
+        @media(max-width:600px) {
+            .info-card.wide {
+                grid-column: 1
+            }
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .info-card:nth-child(1) {
+            animation-delay: 0.1s
+        }
+
+        .info-card:nth-child(2) {
+            animation-delay: 0.2s
+        }
+
+        .info-card:nth-child(3) {
+            animation-delay: 0.3s
+        }
+
+        .info-card:nth-child(4) {
+            animation-delay: 0.4s
+        }
+
+        .icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(196, 104, 122, 0.12), rgba(201, 151, 58, 0.12));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(196, 104, 122, 0.2);
+        }
+
+        .card-h {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-h .icon-tag {
+            color: var(--rose);
+            font-size: 14px
+        }
+
+        .card-p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            line-height: 1.75;
+            font-weight: 300
+        }
+
+        .card-p strong {
+            color: var(--text-mid);
+            font-weight: 500
+        }
+
+        /* map visual */
+        .map-img {
+            width: 100%;
+            height: 150px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 1.3rem;
+            background: linear-gradient(160deg, #7a9e7e, #4a7c59, #2d5e3a, #1a3d26);
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .map-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.4) 100%);
+        }
+
+        .map-sun {
+            position: absolute;
+            top: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 38px;
+            height: 38px;
+            background: radial-gradient(circle, #ffd700, #ff9500);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 180, 0, 0.6), 0 0 60px rgba(255, 150, 0, 0.3);
+        }
+
+        .map-mountains {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .map-pin-badge {
+            position: absolute;
+            bottom: 10px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            color: white;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'DM Sans', sans-serif;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* ─── QUOTE ─── */
+        .quote-section {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #fde8d4 0%, #f8d8e8 40%, #fdecd4 70%, #f5d8e8 100%);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '\201C';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 220px;
+            color: rgba(196, 104, 122, 0.08);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .quote-sparkle {
+            font-size: 26px;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: twinkle 2.5s ease-in-out infinite
+        }
+
+        blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.4rem, 3.5vw, 2rem);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: var(--text-dark);
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-credit {
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1
+        }
+
+        /* ─── CONNECT ─── */
+        .connect-section {
+            padding: 5.5rem 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, #fef8f5 0%, var(--cream) 100%);
+        }
+
+        .connect-sub {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0.75rem 0 2.5rem;
+            font-weight: 300
+        }
+
+        .insta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            padding: 16px 42px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(220, 39, 67, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .insta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(220, 39, 67, 0.5)
+        }
+
+        .insta-icon-svg {
+            width: 22px;
+            height: 22px;
+            fill: white
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background: var(--cream);
+        }
+
+        footer a {
+            color: var(--rose);
+            text-decoration: none;
+            font-weight: 500
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+        <!-- floating stars -->
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+
+        <!-- avatar with feminine silhouette -->
+        <div class="avatar-wrap">
+            <div class="avatar-ring">
+                <div class="avatar-inner">
+                    <!-- Feminine silhouette with flowers -->
+                    <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#f9ede8" />
+                                <stop offset="100%" stop-color="#f0d8e0" />
+                            </radialGradient>
+                            <radialGradient id="silGrad" cx="40%" cy="40%" r="60%">
+                                <stop offset="0%" stop-color="#3d2020" />
+                                <stop offset="100%" stop-color="#1a0d0d" />
+                            </radialGradient>
+                        </defs>
+                        <circle cx="75" cy="75" r="75" fill="url(#bgGrad)" />
+                        <!-- Neck + shoulder -->
+                        <ellipse cx="75" cy="118" rx="24" ry="14" fill="url(#silGrad)" />
+                        <!-- Head -->
+                        <ellipse cx="72" cy="80" rx="19" ry="22" fill="url(#silGrad)" />
+                        <!-- Hair bun / updo -->
+                        <ellipse cx="72" cy="60" rx="22" ry="16" fill="url(#silGrad)" />
+                        <ellipse cx="60" cy="55" rx="10" ry="8" fill="url(#silGrad)" />
+                        <ellipse cx="80" cy="52" rx="14" ry="12" fill="url(#silGrad)" />
+                        <!-- Hair curl front -->
+                        <path d="M54 72 Q46 68 50 62 Q52 58 56 62" fill="url(#silGrad)" stroke="none" />
+                        <!-- Decorative flowers in hair -->
+                        <circle cx="85" cy="46" r="6" fill="#e8b84b" opacity="0.9" />
+                        <circle cx="85" cy="46" r="3" fill="#c9973a" />
+                        <circle cx="91" cy="40" r="4" fill="#f5d5c0" opacity="0.9" />
+                        <circle cx="91" cy="40" r="2" fill="#e8a4b8" />
+                        <circle cx="79" cy="42" r="3.5" fill="#e8a4b8" opacity="0.85" />
+                        <circle cx="79" cy="42" r="1.8" fill="#c4687a" />
+                        <circle cx="95" cy="48" r="3" fill="#e8b84b" opacity="0.7" />
+                        <circle cx="73" cy="45" r="2.5" fill="#f5d5c0" opacity="0.7" />
+                        <!-- Petal details -->
+                        <ellipse cx="82" cy="42" rx="2.5" ry="4" fill="#f0cc7a" opacity="0.6"
+                            transform="rotate(-30 82 42)" />
+                        <ellipse cx="88" cy="44" rx="2" ry="3.5" fill="#f5d5c0" opacity="0.5"
+                            transform="rotate(15 88 44)" />
+                    </svg>
                 </div>
             </div>
-
-            <p
-                className="animate-fade-up animate-fade-up-delay-1 text-sm font-body tracking-[0.3em] uppercase text-muted-foreground mb-3">
-                ✦ Makenator Creations ✦
-            </p>
-
-            <h1
-                className="animate-fade-up animate-fade-up-delay-2 text-6xl md:text-8xl font-heading font-bold text-gradient-gold mb-4">
-                Akshaya
-            </h1>
-
-            <p
-                className="animate-fade-up animate-fade-up-delay-3 text-lg md:text-xl font-body text-muted-foreground max-w-md mx-auto">
-                A beautiful soul with a heart full of dreams ✨
-            </p>
-
-            <div className="animate-fade-up animate-fade-up-delay-4 mt-8">
-                <a href="#about"
-                    className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-primary text-primary-foreground font-body font-medium hover:opacity-90 transition-all shadow-glow">
-                    <Heart size={18} /> Know More
-                </a>
-            </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
-            <div
-                className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-1">
-                <div className="w-1.5 h-3 bg-primary rounded-full animate-bounce" />
-            </div>
+        <p class="brand"><span>✦</span> MAKENATOR CREATIONS <span>✦</span></p>
+
+        <h1>Akshaya</h1>
+
+        <p class="tagline">A beautiful soul with a heart full of dreams</p>
+        <span class="sparkle-mid">✨</span>
+
+        <button class="cta-btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            Know More
+        </button>
+
+        <div class="scroll-indicator">
+            <div class="scroll-dot-inner"></div>
         </div>
     </section>
 
-    {/* About Section */}
-    <section id="about" className="py-24 px-4">
-        <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-16 animate-fade-up">
-                <p className="text-sm tracking-[0.3em] uppercase text-primary font-body mb-2">About</p>
-                <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground">
-                    Who is <span className="text-gradient-gold">Akshaya</span>?
-                </h2>
-            </div>
+    <!-- ── ABOUT ── -->
+    <section id="about">
+        <div class="about-inner">
+            <p class="sec-label">About</p>
+            <h2 class="sec-title">Who is <em>Akshaya</em>?</h2>
 
-            <div className="grid md:grid-cols-2 gap-8">
-                {/* Location Card */}
-                <div
-                    className="bg-gradient-card rounded-2xl p-8 shadow-glow/30 hover:shadow-glow transition-shadow duration-500 animate-fade-up">
-                    <div className="relative w-full h-48 rounded-xl overflow-hidden mb-6">
-                        <img src={nandyal} alt="Nandyal, Andhra Pradesh" className="w-full h-full object-cover"
-                            loading="lazy" width={1280} height={720} />
-                        <div className="absolute inset-0 bg-foreground/20 rounded-xl" />
-                        <div
-                            className="absolute bottom-3 left-3 flex items-center gap-1 text-primary-foreground font-body text-sm font-medium">
-                            <MapPin size={16} /> Nandyal, Andhra Pradesh
+            <div class="cards-grid">
+
+                <!-- Hometown — wide card with map -->
+                <div class="info-card wide">
+                    <div class="map-img">
+                        <div class="map-overlay"></div>
+                        <!-- sunset landscape SVG -->
+                        <svg viewBox="0 0 860 150" xmlns="http://www.w3.org/2000/svg"
+                            preserveAspectRatio="xMidYMid slice"
+                            style="position:absolute;inset:0;width:100%;height:100%">
+                            <defs>
+                                <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#1a2a3a" />
+                                    <stop offset="40%" stop-color="#3d2d4a" />
+                                    <stop offset="70%" stop-color="#c4683a" />
+                                    <stop offset="100%" stop-color="#e89050" />
+                                </linearGradient>
+                                <radialGradient id="sunG" cx="50%" cy="80%" r="40%">
+                                    <stop offset="0%" stop-color="#ffe066" />
+                                    <stop offset="40%" stop-color="#ffaa00" />
+                                    <stop offset="100%" stop-color="#ff6600" stop-opacity="0" />
+                                </radialGradient>
+                            </defs>
+                            <rect width="860" height="150" fill="url(#skyG)" />
+                            <!-- sun glow -->
+                            <ellipse cx="430" cy="100" rx="120" ry="60" fill="url(#sunG)" opacity="0.6" />
+                            <!-- sun disc -->
+                            <circle cx="430" cy="88" r="22" fill="#ffd700" />
+                            <circle cx="430" cy="88" r="16" fill="#ffe066" />
+                            <!-- mountains far -->
+                            <polygon points="0,150 120,55 220,100 320,45 420,90 520,40 620,85 720,50 860,90 860,150"
+                                fill="#1a2e1a" opacity="0.9" />
+                            <!-- mountains mid -->
+                            <polygon
+                                points="0,150 80,80 160,110 260,65 360,100 460,60 560,95 660,70 760,100 860,80 860,150"
+                                fill="#0d1e0d" opacity="0.8" />
+                            <!-- temple silhouette -->
+                            <rect x="395" y="72" width="70" height="55" fill="#0a160a" />
+                            <polygon points="395,72 430,48 465,72" fill="#0a160a" />
+                            <rect x="410" y="88" width="8" height="39" fill="#152015" opacity="0.8" />
+                            <rect x="442" y="88" width="8" height="39" fill="#152015" opacity="0.8" />
+                            <!-- reflection water -->
+                            <rect x="0" y="132" width="860" height="18" fill="#c4683a" opacity="0.3" />
+                            <ellipse cx="430" cy="140" rx="60" ry="6" fill="#ffd700" opacity="0.15" />
+                        </svg>
+                        <div class="map-pin-badge">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white"
+                                stroke-width="2.5">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            Nandyal, Andhra Pradesh
                         </div>
                     </div>
-                    <h3 className="text-xl font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
-                        <MapPin className="text-primary" size={20} /> Hometown
-                    </h3>
-                    <p className="font-body text-muted-foreground leading-relaxed">
-                        Hailing from the beautiful city of <span className="text-foreground font-medium">Nandyal</span>,
-                        nestled in the heart of Andhra Pradesh. A place known for its warmth, culture, and the spirit of
-                        its people.
+                    <div class="icon-circle">📍</div>
+                    <p class="card-h">
+                        <span class="icon-tag">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                        </span>
+                        Hometown
+                    </p>
+                    <p class="card-p">Hailing from the beautiful city of <strong>Nandyal</strong>, nestled in the heart
+                        of Andhra Pradesh — a place known for its warmth, rich culture, and the spirit of its people.
                     </p>
                 </div>
 
-                {/* Education Card */}
-                <div
-                    className="bg-gradient-card rounded-2xl p-8 shadow-glow/30 hover:shadow-glow transition-shadow duration-500 animate-fade-up animate-fade-up-delay-1">
-                    <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center mb-6">
-                        <BookOpen className="text-accent-foreground" size={28} />
-                    </div>
-                    <h3 className="text-xl font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
-                        <BookOpen className="text-primary" size={20} /> Education
-                    </h3>
-                    <p className="font-body text-muted-foreground leading-relaxed">
-                        Currently studying at the prestigious <span className="text-foreground font-medium">Sri
-                            Chaitanya School</span>, where she shines bright with her dedication and passion for
-                        learning.
+                <!-- Education -->
+                <div class="info-card">
+                    <div class="icon-circle">📚</div>
+                    <p class="card-h">
+                        <span class="icon-tag">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                            </svg>
+                        </span>
+                        Education
                     </p>
+                    <p class="card-p">Currently studying at the prestigious <strong>Sri Chaitanya School</strong>, where
+                        she shines bright with her dedication and passion for learning.</p>
                 </div>
 
-                {/* Birthday Card */}
-                <div
-                    className="bg-gradient-card rounded-2xl p-8 shadow-glow/30 hover:shadow-glow transition-shadow duration-500 animate-fade-up animate-fade-up-delay-2">
-                    <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center mb-6">
-                        <Cake className="text-accent-foreground" size={28} />
-                    </div>
-                    <h3 className="text-xl font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
-                        <Cake className="text-primary" size={20} /> Birthday
-                    </h3>
-                    <p className="font-body text-muted-foreground leading-relaxed">
-                        Born on <span className="text-foreground font-medium">September 6</span> — a Virgo with a heart
-                        of gold. Mark your calendars to celebrate this amazing person! 🎂
+                <!-- Birthday -->
+                <div class="info-card">
+                    <div class="icon-circle">🎂</div>
+                    <p class="card-h">
+                        <span class="icon-tag">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </span>
+                        Birthday
                     </p>
+                    <p class="card-p">Born on <strong>September 6th</strong> — a Virgo with a heart of gold. Mark your
+                        calendars to celebrate this amazing person! 🎉</p>
                 </div>
 
-                {/* Personality Card */}
-                <div
-                    className="bg-gradient-card rounded-2xl p-8 shadow-glow/30 hover:shadow-glow transition-shadow duration-500 animate-fade-up animate-fade-up-delay-3">
-                    <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center mb-6">
-                        <Heart className="text-accent-foreground" size={28} />
-                    </div>
-                    <h3 className="text-xl font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
-                        <Heart className="text-primary" size={20} /> Personality
-                    </h3>
-                    <p className="font-body text-muted-foreground leading-relaxed">
-                        Kind, caring, and full of life. Akshaya lights up every room she walks into with her beautiful
-                        smile and warm energy. A true gem! 💎
+                <!-- Personality -->
+                <div class="info-card">
+                    <div class="icon-circle">💖</div>
+                    <p class="card-h">
+                        <span class="icon-tag">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path
+                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                            </svg>
+                        </span>
+                        Personality
                     </p>
+                    <p class="card-p">Kind, caring, and full of life. Akshaya lights up every room she walks into with
+                        her beautiful smile and warm energy. A true gem! 💎</p>
                 </div>
+
             </div>
         </div>
     </section>
 
-    {/* Quote Section */}
-    <section className="py-20 px-4 bg-gradient-hero">
-        <div className="max-w-2xl mx-auto text-center animate-fade-up">
-            <Sparkles className="text-gold mx-auto mb-6 animate-sparkle" size={32} />
-            <blockquote className="text-2xl md:text-3xl font-heading italic text-foreground leading-relaxed">
-                "Some people make the world more special just by being in it."
-            </blockquote>
-            <p className="mt-4 font-body text-muted-foreground">— Dedicated to Akshaya ❤️</p>
-        </div>
+    <!-- ── QUOTE ── -->
+    <div class="quote-section">
+        <span class="quote-sparkle">✦</span>
+        <blockquote>"Some people make the world more special just by being in it."</blockquote>
+        <p class="quote-credit">— Dedicated to Akshaya ❤️</p>
+    </div>
+
+    <!-- ── CONNECT ── -->
+    <section class="connect-section">
+        <p class="sec-label">Connect</p>
+        <h2 class="sec-title">Stay <em>Connected</em></h2>
+        <p class="connect-sub">Follow Akshaya on Instagram ✨</p>
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+            <!-- Instagram icon -->
+            <svg class="insta-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+            </svg>
+            @akshaya
+        </a>
     </section>
 
-    {/* Connect Section */}
-    <section className="py-24 px-4">
-        <div className="max-w-md mx-auto text-center animate-fade-up">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
-                Stay <span className="text-gradient-gold">Connected</span>
-            </h2>
-            <p className="font-body text-muted-foreground mb-8">
-                Follow Akshaya on Instagram ✨
-            </p>
-            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-primary text-primary-foreground font-body font-medium text-lg hover:opacity-90 transition-all shadow-glow">
-                <Instagram size={24} /> @akshaya
-            </a>
-        </div>
-    </section>
-
-    {/* Footer */}
-    <footer className="py-8 px-4 border-t border-border">
-        <div className="max-w-4xl mx-auto text-center">
-            <p className="font-body text-sm text-muted-foreground">
-                Made with
-                <Heart className="inline text-primary" size={14} /> by{" "}
-                <span className="font-heading font-semibold text-gradient-gold">Makenator Creations</span>
-            </p>
-        </div>
+    <!-- ── FOOTER ── -->
+    <footer>
+        <p>Made with ♡ by <a href="#">Makenator Creations</a></p>
     </footer>
-</div>
-);
-};
 
-export default Index;
+    <script>
+        // Scroll-triggered fade-in for cards
+        const cards = document.querySelectorAll('.info-card');
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.animationPlayState = 'running';
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        cards.forEach(c => {
+            c.style.animationPlayState = 'paused';
+            io.observe(c);
+        });
+    </script>
+</body>
+
+</html>
